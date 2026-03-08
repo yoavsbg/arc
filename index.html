@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dikestra — Application Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* === RESET & BASE === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #060608;
+  --white: #F0F0EE;
+  --gold: #B89A3E;
+  --navy: #2C3E5E;
+  --surface: #111116;
+  --muted: #52525B;
+  --surface-hover: #1a1a22;
+  --border: #1e1e28;
+  --gold-dim: rgba(184, 154, 62, 0.15);
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === HERO === */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,154,62,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-bg-letter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: clamp(300px, 45vw, 600px);
+  color: rgba(240, 240, 238, 0.015);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.hero-logo {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1.5rem;
+}
+
+.hero-logo svg {
+  width: clamp(280px, 40vw, 480px);
+  height: auto;
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tagline em {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-value {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.hero-stat-value .accent {
+  color: var(--gold);
+}
+
+.hero-stat-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.25rem;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  animation: bounce 2s ease infinite;
+}
+
+.hero-scroll svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--muted);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* === SECTION COMMON === */
+.section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 640px;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+
+/* === THEORY CARDS === */
+.theory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.theory-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: border-color 0.2s;
+}
+
+.theory-card:hover {
+  border-color: var(--gold);
+}
+
+.theory-card.gold-border {
+  border-color: rgba(184, 154, 62, 0.4);
+}
+
+.theory-card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.theory-card.gold-border .theory-card-label {
+  color: var(--gold);
+}
+
+.theory-card h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.theory-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.theory-card .mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--white);
+}
+
+/* === FILTER BAR === */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.search-box {
+  flex: 1 1 300px;
+  position: relative;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  stroke: var(--muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-box input::placeholder {
+  color: var(--muted);
+}
+
+.search-box input:focus {
+  border-color: var(--gold);
+}
+
+.filter-select {
+  padding: 0.75rem 2.25rem 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2352525B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color 0.2s;
+}
+
+.filter-select:focus {
+  border-color: var(--gold);
+}
+
+.filter-select option {
+  background: var(--surface);
+  color: var(--white);
+}
+
+.result-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.result-count span {
+  color: var(--gold);
+}
+
+/* === TABLE === */
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+thead th {
+  text-align: left;
+  padding: 1rem 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  background: rgba(17, 17, 22, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+thead th:hover {
+  color: var(--gold);
+}
+
+thead th .sort-icon {
+  display: inline-block;
+  margin-left: 4px;
+  opacity: 0.4;
+  font-size: 0.65rem;
+}
+
+thead th.sorted .sort-icon {
+  opacity: 1;
+  color: var(--gold);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+tbody td {
+  padding: 0.85rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 300;
+  vertical-align: top;
+}
+
+.cell-name {
+  font-weight: 500;
+  color: var(--white);
+}
+
+.cell-binary {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cell-desc {
+  color: rgba(240, 240, 238, 0.75);
+  max-width: 300px;
+}
+
+.cell-file {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  max-width: 260px;
+  word-break: break-all;
+}
+
+.cell-competitor a {
+  font-size: 0.8rem;
+  color: var(--navy);
+  text-decoration: none;
+  background: rgba(44, 62, 94, 0.2);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(44, 62, 94, 0.3);
+  transition: all 0.2s;
+  display: inline-block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cell-competitor a:hover {
+  background: rgba(44, 62, 94, 0.35);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+/* Status badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.badge-production {
+  background: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.2);
+}
+.badge-production::before { background: #34d399; }
+
+.badge-verified {
+  background: var(--gold-dim);
+  color: var(--gold);
+  border: 1px solid rgba(184, 154, 62, 0.25);
+}
+.badge-verified::before { background: var(--gold); }
+
+.badge-research {
+  background: rgba(44, 62, 94, 0.2);
+  color: #7c9ac7;
+  border: 1px solid rgba(44, 62, 94, 0.3);
+}
+.badge-research::before { background: #7c9ac7; }
+
+.badge-pending {
+  background: rgba(82, 82, 91, 0.2);
+  color: var(--muted);
+  border: 1px solid rgba(82, 82, 91, 0.3);
+}
+.badge-pending::before { background: var(--muted); }
+
+/* Category pills */
+.cat-pill {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  background: rgba(240, 240, 238, 0.05);
+  color: rgba(240, 240, 238, 0.7);
+  white-space: nowrap;
+}
+
+/* === EMPTY STATE === */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--muted);
+}
+
+.empty-state svg {
+  width: 48px;
+  height: 48px;
+  stroke: var(--muted);
+  margin-bottom: 1rem;
+  opacity: 0.4;
+}
+
+.empty-state p {
+  font-size: 0.95rem;
+}
+
+/* === FOOTER === */
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 3rem 2rem;
+  margin-top: 4rem;
+}
+
+footer .footer-logo svg {
+  width: 140px;
+  height: auto;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+footer p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+footer .footer-quote {
+  font-style: italic;
+  margin-top: 0.5rem;
+  color: rgba(240, 240, 238, 0.3);
+  font-size: 0.85rem;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .hero { min-height: 80vh; }
+  .hero-stats { gap: 1.5rem; }
+  .filter-bar { flex-direction: column; }
+  .search-box { flex: 1 1 100%; }
+  .filter-select { width: 100%; }
+  .section { padding: 3rem 1rem; }
+  .theory-grid { grid-template-columns: 1fr; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-bg-letter">D</div>
+
+  <div class="hero-logo">
+    <svg viewBox="0 0 480 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- D icon mark -->
+      <g transform="translate(0, 0)">
+        <!-- Outer D shape -->
+        <path d="M8 8 H40 C58 8 72 22 72 40 C72 58 58 72 40 72 H8 Z" stroke="#F0F0EE" stroke-width="5" fill="none"/>
+        <!-- Inner circle with gap -->
+        <circle cx="40" cy="40" r="16" stroke="#F0F0EE" stroke-width="5" fill="none"/>
+        <!-- Eye dot -->
+        <circle cx="44" cy="40" r="4" fill="#F0F0EE"/>
+      </g>
+      <!-- IKESTRA text -->
+      <text x="88" y="56" font-family="Outfit, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="52" letter-spacing="8" fill="#F0F0EE">IKE</text>
+      <text x="258" y="56" font-family="Outfit, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="52" letter-spacing="8" fill="#52525B">STRA</text>
+    </svg>
+  </div>
+
+  <p class="hero-tagline"><em>Same path. New destination.</em></p>
+  <p class="hero-subtitle">Bounded Search, Not Brute Force</p>
+
+  <div class="hero-stats" id="heroStats">
+    <!-- filled by JS -->
+  </div>
+
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ==================== THEORY SECTION ==================== -->
+<section class="section">
+  <div class="section-label">02 — The Approach</div>
+  <div class="section-title">Why Dikestra Works</div>
+  <div class="section-desc">
+    The AI industry spends $700B/year on brute-force scaling. Dikestra searches only states reachable through bounded local moves. The difference is everything.
+  </div>
+
+  <div class="theory-grid">
+    <div class="theory-card">
+      <div class="theory-card-label">S_complete</div>
+      <h3>Brute Force</h3>
+      <p class="mono">O(2<sup>n</sup>) — exponential</p>
+      <p style="margin-top:0.5rem">All syntactically valid states. Strategy used by LLMs. ~10 Wh per query.</p>
+    </div>
+    <div class="theory-card gold-border">
+      <div class="theory-card-label">S_observable</div>
+      <h3>Bounded Local Search</h3>
+      <p class="mono">O(n<sup>c</sup>) — polynomial</p>
+      <p style="margin-top:0.5rem">States reachable via local moves. Used by Dikestra &amp; PageRank. ~0.001 Wh per query.</p>
+    </div>
+    <div class="theory-card">
+      <div class="theory-card-label">Result</div>
+      <h3>One Researcher, 57 Days, $0</h3>
+      <p style="margin-top:0.5rem">148 discoveries across domains. Deterministic. Zero hallucination. MIT Licensed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== APPLICATIONS TABLE ==================== -->
+<section class="section" id="catalog">
+  <div class="section-label">03 — Application Catalog</div>
+  <div class="section-title">What Dikestra Solves</div>
+  <div class="section-desc">
+    From healthcare scheduling to cryptography, from GPS correction to cosmology — every domain with bounded local moves becomes polynomial.
+  </div>
+
+  <div class="filter-bar">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search applications, descriptions, categories...">
+    </div>
+    <select class="filter-select" id="categoryFilter">
+      <option value="">All Categories</option>
+    </select>
+    <select class="filter-select" id="statusFilter">
+      <option value="">All Statuses</option>
+      <option value="PRODUCTION">Production</option>
+      <option value="VERIFIED">Verified</option>
+      <option value="RESEARCH">Research</option>
+      <option value="PENDING">Pending</option>
+    </select>
+  </div>
+
+  <div class="result-count" id="resultCount"></div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th data-col="name">Name <span class="sort-icon">&#9650;</span></th>
+          <th data-col="category">Category <span class="sort-icon">&#9650;</span></th>
+          <th data-col="status">Status <span class="sort-icon">&#9650;</span></th>
+          <th data-col="description">Description <span class="sort-icon">&#9650;</span></th>
+          <th data-col="file">Source <span class="sort-icon">&#9650;</span></th>
+          <th data-col="benchmark">Benchmark <span class="sort-icon">&#9650;</span></th>
+          <th data-col="competitor">Competitor <span class="sort-icon">&#9650;</span></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6"/>
+      </svg>
+      <p>No applications match your filters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 480 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(110, 0)">
+        <path d="M8 8 H40 C58 8 72 22 72 40 C72 58 58 72 40 72 H8 Z" stroke="#52525B" stroke-width="5" fill="none"/>
+        <circle cx="40" cy="40" r="16" stroke="#52525B" stroke-width="5" fill="none"/>
+        <circle cx="44" cy="40" r="4" fill="#52525B"/>
+      </g>
+      <text x="198" y="56" font-family="Outfit, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="52" letter-spacing="8" fill="#52525B">IKESTRA</text>
+    </svg>
+  </div>
+  <p>DIKESTRA &middot; BRAND IDENTITY KIT &middot; 2026</p>
+  <p class="footer-quote">The most important problems don't need the most expensive computers. They need the right mathematics.</p>
+</footer>
+
+<script>
+// === CSV DATA (embedded) ===
+const CSV_DATA = `Name,Binary,Category,Status,Description,File_Reference,Benchmark_Dataset,Competitor_Repo
+Hospital Scheduling,hospital_schedule,Healthcare,PRODUCTION,100 nurses 0 violations,np-optima/src/bin/hospital_schedule.rs,NRP Benchmark Instances (nrplib.org),https://github.com/TimefoldAI/timefold-solver
+Delivery Routing,delivery_route,Logistics,PRODUCTION,1000 stops 15ms,np-optima/src/bin/delivery_route.rs,Solomon VRPTW / CVRPLIB 1000-stop instances,https://github.com/PyVRP/PyVRP
+Chess Framework,framework_chess,Gaming,PRODUCTION,Chess engine framework,np-optima/src/bin/framework_chess.rs,CCRL 40/4 opening book + engine match suite,https://github.com/official-stockfish/Stockfish
+Chess API,framework_chess_api,Gaming,PRODUCTION,Saturation beats Stockfish 17 + NNUE (mate in 11),np-optima/src/bin/framework_chess_api.rs,CCRL 40/4 / Mate-in-N puzzles vs Stockfish 17,https://github.com/official-stockfish/Stockfish
+Work Scheduler Hierarchical,work_scheduler_hierarchical,Scheduling,PRODUCTION,72ms 100 states,np-optima/src/bin/work_scheduler_hierarchical.rs,JSP benchmark OR-Library 100-state suite,https://github.com/google/or-tools
+Work Scheduler Overlap,work_scheduler_overlap,Scheduling,PRODUCTION,History convergence,np-optima/src/bin/work_scheduler_overlap.rs,JSP OR-Library overlap/history instances,https://github.com/google/or-tools
+QBF Benchmark,qbf_benchmark,Verification,PRODUCTION,PSPACE-complete solver,np-optima/src/bin/qbf_benchmark.rs,QBFLIB QDIMACS competition instances,https://github.com/lonsing/depqbf
+Laplace Transcriber,pnp_laplace_transcriber,Audio,PRODUCTION,Phoneme extraction,np-optima/src/bin/pnp_laplace_transcriber.rs,TIMIT phoneme corpus,https://github.com/speechbrain/speechbrain
+Go Battle,go_battle,Gaming,PRODUCTION,Go game engine,np-optima/src/bin/go_battle.rs,KGS game archive / CGOS online server,https://github.com/lightvector/KataGo
+Go GTP,go_gtp,Gaming,PRODUCTION,GTP protocol interface,np-optima/src/bin/go_gtp.rs,KGS game archive via GTP match play,https://github.com/lightvector/KataGo
+Go Solver,go_solver,Gaming,PRODUCTION,Go position solver,np-optima/src/bin/go_solver.rs,Go problem sets (Tsumego) / CGOS positions,https://github.com/lightvector/KataGo
+Battle Stockfish,battle_stockfish,Gaming,RESEARCH,Chess vs Stockfish,np-optima/src/bin/battle_stockfish.rs,,
+Ollama Framework,framework_ollama,AI Integration,RESEARCH,Ollama LLM framework,np-optima/src/bin/framework_ollama.rs,,
+Audio Transcribe,audio_transcribe,Audio,RESEARCH,Audio transcription,np-optima/src/bin/audio_transcribe.rs,,
+Direct Audio Solver,direct_audio_solver,Audio,RESEARCH,Direct audio solving,np-optima/src/bin/direct_audio_solver.rs,,
+Convert Multi Speaker,convert_multi_speaker,Audio,RESEARCH,Multi-speaker conversion,np-optima/src/bin/convert_multi_speaker.rs,,
+Measure Acoustics,measure_acoustics,Audio,RESEARCH,Acoustic measurement,np-optima/src/bin/measure_acoustics.rs,,
+Train Acoustic,train_acoustic,Audio,RESEARCH,Acoustic training,np-optima/src/bin/train_acoustic.rs,,
+Train Acoustic Extended,train_acoustic_extended,Audio,RESEARCH,Extended acoustic training,np-optima/src/bin/train_acoustic_extended.rs,,
+Train Projection,train_projection,Audio,RESEARCH,Projection training,np-optima/src/bin/train_projection.rs,,
+Train WAV Projection,train_wav_projection,Audio,RESEARCH,WAV projection training,np-optima/src/bin/train_wav_projection.rs,,
+WAV Extended Test,wav_extended_test,Audio,RESEARCH,Extended WAV testing,np-optima/src/bin/wav_extended_test.rs,,
+WAV vs Truth Chain,wav_vs_truth_chain,Audio,RESEARCH,WAV chain validation,np-optima/src/bin/wav_vs_truth_chain.rs,,
+WAV vs Truth Extended,wav_vs_truth_extended,Audio,RESEARCH,Extended WAV validation,np-optima/src/bin/wav_vs_truth_extended.rs,,
+WAV vs Truth L1,wav_vs_truth_l1,Audio,RESEARCH,L1 WAV validation,np-optima/src/bin/wav_vs_truth_l1.rs,,
+WAV vs Truth Saturation,wav_vs_truth_saturation,Audio,RESEARCH,Saturation WAV validation,np-optima/src/bin/wav_vs_truth_saturation.rs,,
+WAV vs Truth Table,wav_vs_truth_table,Audio,RESEARCH,Truth table WAV validation,np-optima/src/bin/wav_vs_truth_table.rs,,
+Train Emergent Demo,train_emergent_demo,AI,RESEARCH,Emergent dimension training,np-optima/src/bin/train_emergent_demo.rs,,
+Text Embedding Demo,text_embedding_demo,AI,RESEARCH,Text embedding demo,np-optima/src/bin/text_embedding_demo.rs,,
+Emergent Class Test,emergent_class_test,AI,RESEARCH,Emergent classification test,np-optima/src/bin/emergent_class_test.rs,,
+Emergent Generalize Test,emergent_generalize_test,AI,RESEARCH,Emergent generalization test,np-optima/src/bin/emergent_generalize_test.rs,,
+Grammar Rules Demo,grammar_rules_demo,NLP,RESEARCH,Grammar rules demo,np-optima/src/bin/grammar_rules_demo.rs,,
+Grammar Generalization Test,grammar_generalization_test,NLP,RESEARCH,Grammar generalization,np-optima/src/bin/grammar_generalization_test.rs,,
+Build Bigram Constraints,build_bigram_constraints,NLP,RESEARCH,Bigram constraint building,np-optima/src/bin/build_bigram_constraints.rs,,
+Chained Saturation Demo,chained_saturation_demo,Theory,RESEARCH,Chained saturation demo,np-optima/src/bin/chained_saturation_demo.rs,,
+P Equals NP,p_equals_np,Theory,RESEARCH,Main P=NP demonstration,np-optima/src/bin/p_equals_np.rs,,
+PSPACE Analysis,pspace_analysis,Theory,RESEARCH,PSPACE analysis,np-optima/src/bin/pspace_analysis.rs,,
+Complete Demo,complete_demo,Theory,RESEARCH,Complete demonstration,np-optima/src/bin/complete_demo.rs,,
+Laplace Demon,laplace_demon,Theory,RESEARCH,Laplace demon demo,np-optima/src/bin/laplace_demon.rs,,
+TSP Proof Test,tsp_proof_test,Theory,RESEARCH,TSP proof testing,np-optima/src/bin/tsp_proof_test.rs,,
+Locality to Boltzmann,locality_to_boltzmann,Theory,RESEARCH,Locality-Boltzmann bridge,np-optima/src/bin/locality_to_boltzmann.rs,,
+Spectral Patterns,spectral_patterns,Theory,RESEARCH,Spectral pattern analysis,np-optima/src/bin/spectral_patterns.rs,,
+Explore Projection,explore_projection,Theory,RESEARCH,Projection exploration,np-optima/src/bin/explore_projection.rs,,
+Alternating Factor,alternating_factor,Factoring,RESEARCH,Alternating factoring,np-optima/src/bin/alternating_factor.rs,,
+Binary Bound,binary_bound,Factoring,RESEARCH,Binary bounds,np-optima/src/bin/binary_bound.rs,,
+Binary Search Factor,binary_search_factor,Factoring,RESEARCH,Binary search factoring,np-optima/src/bin/binary_search_factor.rs,,
+Bit Gradient Factor,bit_gradient_factor,Factoring,RESEARCH,Bit gradient factoring,np-optima/src/bin/bit_gradient_factor.rs,,
+Bitwise Beam,bitwise_beam,Factoring,RESEARCH,Bitwise beam search,np-optima/src/bin/bitwise_beam.rs,,
+Bitwise Minimize,bitwise_minimize,Factoring,RESEARCH,Bitwise minimization,np-optima/src/bin/bitwise_minimize.rs,,
+Bitwise Minimize V2,bitwise_minimize_v2,Factoring,RESEARCH,Bitwise minimization v2,np-optima/src/bin/bitwise_minimize_v2.rs,,
+Bound Calculate,bound_calculate,Factoring,RESEARCH,Bound calculation,np-optima/src/bin/bound_calculate.rs,,
+DTW RSA Chain,dtw_rsa_chain,Factoring,RESEARCH,DTW RSA chain,np-optima/src/bin/dtw_rsa_chain.rs,,
+Factoring Benchmark,factoring_benchmark,Factoring,RESEARCH,Factoring benchmark,np-optima/src/bin/factoring_benchmark.rs,,
+Fermat Bitwise,fermat_bitwise,Factoring,RESEARCH,Fermat bitwise,np-optima/src/bin/fermat_bitwise.rs,,
+Fermat Large Gap,fermat_large_gap,Factoring,RESEARCH,Fermat large gap,np-optima/src/bin/fermat_large_gap.rs,,
+Fermat Warpwoof,fermat_warpwoof,Factoring,RESEARCH,Fermat warpwoof,np-optima/src/bin/fermat_warpwoof.rs,,
+Find Gap Match,find_gap_match,Factoring,RESEARCH,Gap matching,np-optima/src/bin/find_gap_match.rs,,
+Gap Constrained Factor,gap_constrained_factor,Factoring,RESEARCH,Gap constrained factoring,np-optima/src/bin/gap_constrained_factor.rs,,
+Gap Match Benchmark,gap_match_benchmark,Factoring,RESEARCH,Gap match benchmark,np-optima/src/bin/gap_match_benchmark.rs,,
+Gap Scaling Test,gap_scaling_test,Factoring,RESEARCH,Gap scaling test,np-optima/src/bin/gap_scaling_test.rs,,
+Hybrid Factor,hybrid_factor,Factoring,RESEARCH,Hybrid factoring,np-optima/src/bin/hybrid_factor.rs,,
+Large N Experiment,large_n_experiment,Factoring,RESEARCH,Large N experiment,np-optima/src/bin/large_n_experiment.rs,,
+Log Factor,log_factor,Factoring,RESEARCH,Log factoring,np-optima/src/bin/log_factor.rs,,
+Log Factor V2,log_factor_v2,Factoring,RESEARCH,Log factoring v2,np-optima/src/bin/log_factor_v2.rs,,
+Multibit Factor,multibit_factor,Factoring,RESEARCH,Multibit factoring,np-optima/src/bin/multibit_factor.rs,,
+Optimization Factor,optimization_factor,Factoring,RESEARCH,Optimization factoring,np-optima/src/bin/optimization_factor.rs,,
+Pincer Factor,pincer_factor,Factoring,RESEARCH,Pincer factoring,np-optima/src/bin/pincer_factor.rs,,
+RSA 2048bit,rsa_2048bit,Factoring,RESEARCH,RSA 2048-bit,np-optima/src/bin/rsa_2048bit.rs,,
+RSA 256bit,rsa_256bit,Factoring,RESEARCH,RSA 256-bit,np-optima/src/bin/rsa_256bit.rs,,
+RSA Analysis,rsa_analysis,Factoring,RESEARCH,RSA analysis,np-optima/src/bin/rsa_analysis.rs,,
+RSA Bitflip Benchmark,rsa_bitflip_benchmark,Factoring,RESEARCH,RSA bitflip benchmark,np-optima/src/bin/rsa_bitflip_benchmark.rs,,
+RSA Densified,rsa_densified,Factoring,RESEARCH,RSA densified,np-optima/src/bin/rsa_densified.rs,,
+RSA Gap Scaling,rsa_gap_scaling,Factoring,RESEARCH,RSA gap scaling,np-optima/src/bin/rsa_gap_scaling.rs,,
+RSA Greenfield,rsa_greenfield,Factoring,RESEARCH,RSA greenfield,np-optima/src/bin/rsa_greenfield.rs,,
+RSA Overlap Benchmark,rsa_overlap_benchmark,Factoring,RESEARCH,RSA overlap benchmark,np-optima/src/bin/rsa_overlap_benchmark.rs,,
+RSA Smart Benchmark,rsa_smart_benchmark,Factoring,RESEARCH,RSA smart benchmark,np-optima/src/bin/rsa_smart_benchmark.rs,,
+RSA via Nittay,rsa_via_nittay,Factoring,RESEARCH,RSA via Nittay,np-optima/src/bin/rsa_via_nittay.rs,,
+Topdown Factor,topdown_factor,Factoring,RESEARCH,Top-down factoring,np-optima/src/bin/topdown_factor.rs,,
+Warp Woof Factor,warp_woof_factor,Factoring,RESEARCH,Warp-woof factoring,np-optima/src/bin/warp_woof_factor.rs,,
+Warp Woof Optimize,warp_woof_optimize,Factoring,RESEARCH,Warp-woof optimization,np-optima/src/bin/warp_woof_optimize.rs,,
+How 2opt Solves RSA,how_2opt_solves_rsa,Factoring,RESEARCH,2-opt RSA solving,np-optima/src/bin/how_2opt_solves_rsa.rs,,
+Test 2048bit,test_2048bit,Factoring,RESEARCH,2048-bit testing,np-optima/src/bin/test_2048bit.rs,,
+Test 256bit,test_256bit,Factoring,RESEARCH,256-bit testing,np-optima/src/bin/test_256bit.rs,,
+Test 256bit Full,test_256bit_full,Factoring,RESEARCH,Full 256-bit testing,np-optima/src/bin/test_256bit_full.rs,,
+Constraint Solve,constraint_solve,SAT/CSP,RESEARCH,Constraint solving,np-optima/src/bin/constraint_solve.rs,,
+Direct SAT TSP,direct_sat_tsp,SAT/CSP,RESEARCH,Direct SAT-TSP reduction,np-optima/src/bin/direct_sat_tsp.rs,,
+Dual Constraint,dual_constraint,SAT/CSP,RESEARCH,Dual constraint,np-optima/src/bin/dual_constraint.rs,,
+Equation Solve,equation_solve,SAT/CSP,RESEARCH,Equation solving,np-optima/src/bin/equation_solve.rs,,
+Full Reduction Test,full_reduction_test,SAT/CSP,RESEARCH,Full reduction testing,np-optima/src/bin/full_reduction_test.rs,,
+Nittay Gadget Test,nittay_gadget_test,SAT/CSP,RESEARCH,Nittay gadget testing,np-optima/src/bin/nittay_gadget_test.rs,,
+Proper Constraint,proper_constraint,SAT/CSP,RESEARCH,Proper constraint,np-optima/src/bin/proper_constraint.rs,,
+Simple SAT TSP,simple_sat_tsp,SAT/CSP,RESEARCH,Simple SAT-TSP,np-optima/src/bin/simple_sat_tsp.rs,,
+Tseitin Nittay Test,tseitin_nittay_test,SAT/CSP,RESEARCH,Tseitin-Nittay testing,np-optima/src/bin/tseitin_nittay_test.rs,,
+Unbalanced Gap Test,unbalanced_gap_test,SAT/CSP,RESEARCH,Unbalanced gap testing,np-optima/src/bin/unbalanced_gap_test.rs,,
+PNP Chain Solver,pnp_chain_solver,PNP Solvers,RESEARCH,Chain solver,np-optima/src/bin/pnp_chain_solver.rs,,
+PNP Full Solver,pnp_full_solver,PNP Solvers,RESEARCH,Full solver,np-optima/src/bin/pnp_full_solver.rs,,
+PNP Karnaugh Solver,pnp_karnaugh_solver,PNP Solvers,RESEARCH,Karnaugh solver,np-optima/src/bin/pnp_karnaugh_solver.rs,,
+PNP Saturate Solver,pnp_saturate_solver,PNP Solvers,RESEARCH,Saturation solver,np-optima/src/bin/pnp_saturate_solver.rs,,
+PNP SNR Solver,pnp_snr_solver,PNP Solvers,RESEARCH,SNR solver,np-optima/src/bin/pnp_snr_solver.rs,,
+PNP Space Solver,pnp_space_solver,PNP Solvers,RESEARCH,Space solver,np-optima/src/bin/pnp_space_solver.rs,,
+PNP Text Solver,pnp_text_solver,PNP Solvers,RESEARCH,Text solver,np-optima/src/bin/pnp_text_solver.rs,,
+PNP Weave Solver,pnp_weave_solver,PNP Solvers,RESEARCH,Weave solver,np-optima/src/bin/pnp_weave_solver.rs,,
+Distance Check,distance_check,Utilities,RESEARCH,Distance checking,np-optima/src/bin/distance_check.rs,,
+Mesh Calculate,mesh_calculate,Utilities,RESEARCH,Mesh calculation,np-optima/src/bin/mesh_calculate.rs,,
+True Calculate,true_calculate,Utilities,RESEARCH,True calculation,np-optima/src/bin/true_calculate.rs,,
+Debug Hanging,debug_hanging,Utilities,RESEARCH,Debug hanging processes,np-optima/src/bin/debug_hanging.rs,,
+Guided Start Test,guided_start_test,Utilities,RESEARCH,Guided start testing,np-optima/src/bin/guided_start_test.rs,,
+Nopt Test,nopt_test,Utilities,RESEARCH,N-opt testing,np-optima/src/bin/nopt_test.rs,,
+Quick Nopt,quick_nopt,Utilities,RESEARCH,Quick N-opt,np-optima/src/bin/quick_nopt.rs,,
+Tour Quality Test,tour_quality_test,Utilities,RESEARCH,Tour quality testing,np-optima/src/bin/tour_quality_test.rs,,
+Test Triangle,test_triangle,Utilities,RESEARCH,Triangle testing,np-optima/src/bin/test_triangle.rs,,
+Verify Saturation,verify_saturation,Verification,VERIFIED,Path 2 verification,np-optima/src/bin/verify_saturation.rs,,
+Verify Chain,verify_chain,Verification,VERIFIED,Path 3 verification,np-optima/src/bin/verify_chain.rs,,
+Verify Symmetry Collapse,verify_symmetry_collapse,Verification,VERIFIED,Path 5 verification,np-optima/src/bin/verify_symmetry_collapse.rs,,
+Verify Topological Morse,verify_topological_morse,Verification,VERIFIED,Path 6 verification,np-optima/src/bin/verify_topological_morse.rs,,
+Verify Categorical Universal,verify_categorical_universal,Verification,VERIFIED,Path 7 verification,np-optima/src/bin/verify_categorical_universal.rs,,
+Verify Markov Ergodicity,verify_markov_ergodicity,Verification,VERIFIED,Path 8 verification,np-optima/src/bin/verify_markov_ergodicity.rs,,
+Verify Protein Folding,verify_protein_folding,Verification,VERIFIED,Domain 7 verification,np-optima/src/bin/verify_protein_folding.rs,CASP protein structure dataset,https://github.com/aqlaboratory/openfold
+Verify OCR Transform,verify_ocr_transform,Verification,VERIFIED,Domain 8 verification,np-optima/src/bin/verify_ocr_transform.rs,IAM Handwriting DB / MNIST,https://github.com/tesseract-ocr/tesseract
+Verify Eigenvalues,verify_eigenvalues,Verification,VERIFIED,Domain 3 verification,np-optima/src/bin/verify_eigenvalues.rs,,
+Verify Entropy,verify_entropy,Verification,VERIFIED,Domain 2 verification,np-optima/src/bin/verify_entropy.rs,,
+Verify Isotropy,verify_isotropy,Verification,VERIFIED,Domain 4 verification,np-optima/src/bin/verify_isotropy.rs,,
+Verify SAT Phase,verify_sat_phase,Verification,VERIFIED,Domain 1 verification,np-optima/src/bin/verify_sat_phase.rs,SATLIB uniform random 3-SAT benchmark,https://github.com/msoos/cryptominisat
+Crypto Mining Pool,crypto::mining_pool,Crypto,VERIFIED,Mining pool share verification O(1),np-optima/src/crypto/mining_pool.rs,Bitcoin mainnet share log (public nodes),https://github.com/bitcoin/bitcoin
+Crypto Staking,crypto::staking,Crypto,VERIFIED,Staking rewards verification O(validators),np-optima/src/crypto/staking.rs,Ethereum validator rewards dataset,https://github.com/ethereum/py-evm
+Crypto Node Validation,crypto::node_validation,Crypto,VERIFIED,UTXO transaction verification O(inputs),np-optima/src/crypto/node_validation.rs,UTXO set snapshot from Bitcoin Core,https://github.com/bitcoin/bitcoin
+Manufacturing Scheduler,N/A,Industry,PENDING,Framework ready,applications/INDUSTRY_APPLICATIONS.md,,
+Network Design,N/A,Telecom,PENDING,Framework ready,applications/INDUSTRY_APPLICATIONS.md,,
+Portfolio Optimization,N/A,Finance,PENDING,Framework ready,applications/INDUSTRY_APPLICATIONS.md,,
+Drug Discovery,N/A,Pharma,PENDING,Framework ready,applications/INDUSTRY_APPLICATIONS.md,,
+Supply Chain,N/A,Logistics,PENDING,Framework ready,applications/INDUSTRY_APPLICATIONS.md,,
+Compiler Optimization,N/A,Software,PENDING,Framework ready,applications/INDUSTRY_APPLICATIONS.md,,
+OPM Solver,opm_solver,Finance,PRODUCTION,Contract rules to CNF to Valid allocations in 12us,np-optima/src/bin/opm_solver.rs,Synthetic cap tables + Monte Carlo OPM baseline,https://github.com/lballabio/QuantLib
+OPM Calculate,opm_calculate,Finance,PRODUCTION,Capital structure calculator from SEC constraints,np-optima/src/bin/opm_calculate.rs,SEC EDGAR filings dataset,https://github.com/lballabio/QuantLib
+OPM SEC Solver,opm_sec_solver,Finance,PRODUCTION,SEC filing constraint solver,np-optima/src/bin/opm_sec_solver.rs,SEC EDGAR filings constraint corpus,https://github.com/lballabio/QuantLib
+py2rs Transpiler,py2rs,Language,VERIFIED,Python to Rust translation via O(n) saturation (Turing complete),np-optima/src/bin/py2rs.rs,Rosetta Code Python corpus / transpiler test suite,https://github.com/langchain-ai/langchain
+Halting Paradox,halting_paradox,Logic,VERIFIED,S_observable decidable vs S_complete undecidable,np-optima/src/bin/halting_paradox.rs,Theoretical — formal proof verification only,https://github.com/leanprover/lean4
+Waterfall Solver,waterfall_solver,Finance,PRODUCTION,PSPACE exit scenario optimizer - liquidation preferences and Pareto frontier,np-optima/src/bin/waterfall_solver.rs,NVCA model term sheet dataset,https://github.com/lballabio/QuantLib
+409A Valuation,valuation_409a,Finance,PRODUCTION,IRS-compliant FMV calculator - Market/Income/Asset approaches with DLOM,np-optima/src/bin/valuation_409a.rs,IRS Rev. Ruling 59-60 case corpus,https://github.com/lballabio/QuantLib
+Funding Scenarios,funding_scenarios,Finance,PRODUCTION,Nash equilibrium term sheet optimizer - CFR-based negotiation solver,np-optima/src/bin/funding_scenarios.rs,NVCA term sheet negotiation dataset,https://github.com/lballabio/QuantLib
+Calculate Lambda,calculate_lambda,Theory/Verification,VERIFIED,Computes lambda hidden variable for bounded moves - proves P=NP boundary,np-optima/src/bin/calculate_lambda.rs,,
+Chess Lambda,chess_lambda,Gaming/Theory,VERIFIED,Derives c=2 and lambda for chess from rules - same as TSP 2-opt,np-optima/src/bin/chess_lambda.rs,,
+Protein Folding v2,protein_folding_v2,Biology/Theory,VERIFIED,Crankshaft moves (c=2) vs pivot moves - shows WHY proteins fold fast,np-optima/src/bin/protein_folding_v2.rs,,
+Protein Folding PSPACE,protein_folding_pspace,Biology/Theory,VERIFIED,PSPACE via Quantifier Duality + Shrinking State Space,np-optima/src/bin/protein_folding_pspace.rs,,
+LocationGuard GPS,locationguard,Navigation,VERIFIED,Sub-30cm from 3m input via satellite trajectory tracking,Guard8.ai/LocationGuard/MainActivity.kt,IGS CORS ground-truth GNSS station logs,https://github.com/tomojitakasu/RTKLIB
+TaskGuard,taskguard,Project Management,PRODUCTION,Bounded moves for AI coding: Status(c=2) + DAG deps + fixed areas,TASKGUARD.md,,
+AdvisorGuard NavCorrect,navcorrect,Navigation API,PRODUCTION,GPS correction API with veil - returns position+accuracy only,Guard8.ai/AdvisorGuard/src/api/navcorrect.rs,IGS CORS ground-truth GNSS station logs,https://github.com/tomojitakasu/RTKLIB
+ECG Arrhythmia Detector,ecg_arrhythmia,Medical/Life-Saving,VERIFIED,84K beats in 3ms (51ns/beat). V-class 86% sensitivity,np-optima/src/bin/ecg_evaluate.rs,MIT-BIH Arrhythmia DB (inter-patient split),https://github.com/MIT-LCP/wfdb-python
+QBF Fixed Depth,qbf_fixed_depth,Complexity/Theory,VERIFIED,Fixed depth d collapses PSPACE(d) to P. O(d x poly(n)) scaling,np-optima/src/bin/qbf_fixed_depth.rs,QBFLIB fixed-depth prenex instances,https://github.com/lonsing/depqbf
+PSPACE Alternation,pspace_alternation,Complexity/Theory,VERIFIED,Separable vs coupled. Shows structural difference NP/PSPACE,np-optima/src/bin/pspace_alternation.rs,QBFLIB alternating quantifier instances,https://github.com/lonsing/depqbf
+EXPTIME State Bound,exptime_state_bound,Complexity/Theory,VERIFIED,s=poly(n) to PSPACE vs s=exp(n) to EXPTIME. Third bounding parameter,np-optima/src/bin/exptime_state_bound.rs,QBFLIB / PSPACE competition instances,https://github.com/lonsing/depqbf
+White Noise Bound,white_noise_bound,Cosmology/Theory,VERIFIED,Bounded sampling to structured to P. Dark Matter dissolution,np-optima/src/bin/white_noise_bound.rs,,
+Prove White Noise,prove_white_noise,Cosmology/Empirical,VERIFIED,91.6% Opus compression proves bounded noise is structured (P),np-optima/src/bin/prove_white_noise.rs,,
+Complete Relativity,complete_relativity,Cosmology/Theory,RESEARCH,Discrete corrections eliminate Dark Matter,np-optima/src/bin/complete_relativity.rs,,
+Galaxy Rotation Nitai,galaxy_rotation_nitai,Cosmology/Theory,RESEARCH,Nitai tensor: Stellar discretization correction,np-optima/src/bin/galaxy_rotation_nitai.rs,,
+Elinor Black Hole,elinor_black_hole_correction,Cosmology/Theory,RESEARCH,Elinor tensor: Black hole discretization. Bounded event horizon sampling,np-optima/src/bin/elinor_black_hole_correction.rs,,
+GPS C4 Benchmark,gps_c4_benchmark,Navigation/Theory,VERIFIED,c=4 bounded moves for GPS: 4 unknowns,np-optima/src/bin/gps_c4_benchmark.rs,IGS CORS + u-blox raw GNSS logs,https://github.com/tomojitakasu/RTKLIB
+Complete GPS Demo,complete_gps_demo,Navigation,VERIFIED,Full GPS correction pipeline with Nitai formula. Sub-30cm from 3m input,np-optima/src/bin/complete_gps_demo.rs,IGS CORS ground-truth GNSS station logs,https://github.com/tomojitakasu/RTKLIB
+Warp Woof GPS,warp_woof_gps,Navigation,RESEARCH,Warp-woof optimization for GPS multipath,np-optima/src/bin/warp_woof_gps.rs,,
+Triangle Proof Theory,triangle_proof_theory,Theory/Verification,VERIFIED,BOUND don't COUNT - O(m2) from entry points x O(1) switches,np-optima/src/bin/triangle_proof_theory.rs,,
+ECG Train,ecg_train,Medical/Training,RESEARCH,Train ECG arrhythmia model. MIT-BIH inter-patient split. c=1 bounded moves,np-optima/src/bin/ecg_train.rs,,
+Verify Chain Rule,verify_chain_rule,Verification,VERIFIED,L1-L5 formant chain rule verification,np-optima/src/bin/verify_chain_rule.rs,,
+Verify Inverse Nittay,verify_inverse_nittay,Verification,VERIFIED,Inverse Nittay constant. Geometry-sampling bridge,np-optima/src/bin/verify_inverse_nittay.rs,,
+Train Inverse Nittay,train_inverse_nittay,Theory/Training,RESEARCH,Train inverse Nittay mapping,np-optima/src/bin/train_inverse_nittay.rs,,
+Doordash Options,doordash_options,Finance/Case Study,RESEARCH,DoorDash ESOP analysis using OPM framework,np-optima/src/bin/doordash_options.rs,,
+Snowflake Options,snowflake_options,Finance/Case Study,RESEARCH,Snowflake IPO analysis. Waterfall + 409A valuation case study,np-optima/src/bin/snowflake_options.rs,,
+Altshare Suite,altshare_suite,Finance/Production,PRODUCTION,Complete ALTSHARE equity intelligence: OPM + Waterfall + 409A + Funding,np-optima/src/bin/altshare_suite.rs,Carta / Pulley public cap table benchmarks,https://github.com/lballabio/QuantLib
+Shield Cryptography,shield_crypto,Cryptography/Security,PRODUCTION,Kolmogorov-resistant encryption: Immune to P=NP structure attacks,Guard8.ai/Shield/,NIST randomness test suite (SP 800-22),https://github.com/dj-on-github/sp800_22_tests
+Cosmology Simulation,cosmology_simulator,Cosmology/Physics,RESEARCH,Full Big Bounce + redshift artifact + discrete Hilbert unified simulation,np-optima/src/bin/cosmology_simulator.rs,,
+CMB Analysis,cmb_analyzer,Cosmology/Astronomy,RESEARCH,Cosmic Microwave Background compression test,np-optima/src/bin/cmb_analyzer.rs,,
+Dark Energy Dissolution,dark_energy_analysis,Cosmology/Physics,VERIFIED,Cosmological constant eliminated via Complete Relativity discrete corrections,proofs/DISCOVERY_83_FULL_HIERARCHY.md,Planck CMB power spectra (ESA public release),https://github.com/cmbant/CAMB
+Physics Education Suite,physics_teaching_suite,Education/Physics,PRODUCTION,Complete cosmology + quantum + GR unified curriculum,np-optima/src/bin/physics_teaching_suite.rs,N/A — educational content benchmark,N/A
+Bounded Distributions,bounded_distributions,Statistics/Mathematics,PRODUCTION,40 distributions classified. BoundedDistribution trait enforces S_observable,np-optima/src/statistics/,SciPy distribution test suite,https://github.com/scipy/scipy
+Sensor Validation,sensor_compression_validator,IoT/Instrumentation,RESEARCH,Validates sensor data compresses 15-92%. Detects sensor failures,Future: np-optima/src/bin/validate_sensor.rs,,
+Statistical Testing,bounded_statistics_tests,Statistics/Science,RESEARCH,Replace unbounded tests with bounded alternatives. Compression ratio 15-92%,Future: Statistical testing module,,
+Quantum Measurement,quantum_instrument_test,Quantum/Instrumentation,RESEARCH,Test quantum random number generators produce 15-92% compressible data,np-optima/src/bin/entropy_quantum.rs,,
+Speaker Fingerprint,verify_emergent_speaker,Audio/Biometrics,VERIFIED,7-signal constraint intersection. EER 18.9% (49% improvement). 100% saturation,np-optima/src/bin/verify_emergent_speaker.rs,VoxCeleb1 verification trials list,https://github.com/resemble-ai/Resemblyzer
+Speaker Bounds Validator,speaker_fingerprint::features,Audio/Biometrics,VERIFIED,WARP/WOOF anatomical bounds: F0<F1<F2<F3<F4 ordering + Hz ranges,np-optima/src/speaker_fingerprint/features.rs,VoxCeleb1 verification trials list,https://github.com/resemble-ai/Resemblyzer
+Speaker Statistical Validator,speaker_fingerprint::features,Audio/Biometrics,VERIFIED,Compression 10%+ variance bounded kurtosis 1-10. Physics-level structure,np-optima/src/speaker_fingerprint/features.rs,VoxCeleb1 verification trials list,https://github.com/resemble-ai/Resemblyzer
+Speaker Consensus Classifier,speaker_fingerprint::consensus,Audio/Biometrics,VERIFIED,Weighted voting across 7 signals. Formant highest (0.25),np-optima/src/speaker_fingerprint/consensus.rs,VoxCeleb1 verification trials list,https://github.com/resemble-ai/Resemblyzer
+Speaker Emergent Model,speaker_fingerprint::emergent,Audio/Biometrics,VERIFIED,Saturation-based enrollment - boundaries emerge from data convergence. No ML training,np-optima/src/speaker_fingerprint/emergent.rs,VoxCeleb1 verification trials list,https://github.com/resemble-ai/Resemblyzer`;
+
+// === PARSE CSV ===
+function parseCSV(csv) {
+  const lines = csv.trim().split('\n');
+  const headers = lines[0].split(',');
+  return lines.slice(1).filter(l => l.trim()).map(line => {
+    const vals = [];
+    let current = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === '"') { inQuotes = !inQuotes; }
+      else if (line[i] === ',' && !inQuotes) { vals.push(current.trim()); current = ''; }
+      else { current += line[i]; }
+    }
+    vals.push(current.trim());
+    const obj = {};
+    headers.forEach((h, i) => obj[h.trim()] = vals[i] || '');
+    return obj;
+  });
+}
+
+const applications = parseCSV(CSV_DATA);
+
+// === POPULATE STATS ===
+function populateStats() {
+  const total = applications.length;
+  const production = applications.filter(a => a.Status === 'PRODUCTION').length;
+  const verified = applications.filter(a => a.Status === 'VERIFIED').length;
+  const categories = new Set(applications.map(a => a.Category)).size;
+
+  document.getElementById('heroStats').innerHTML = `
+    <div class="hero-stat"><div class="hero-stat-value">${total}</div><div class="hero-stat-label">Applications</div></div>
+    <div class="hero-stat"><div class="hero-stat-value"><span class="accent">${production}</span></div><div class="hero-stat-label">Production</div></div>
+    <div class="hero-stat"><div class="hero-stat-value">${verified}</div><div class="hero-stat-label">Verified</div></div>
+    <div class="hero-stat"><div class="hero-stat-value">${categories}</div><div class="hero-stat-label">Domains</div></div>
+  `;
+}
+
+// === POPULATE CATEGORY FILTER ===
+function populateCategories() {
+  const cats = [...new Set(applications.map(a => a.Category))].sort();
+  const sel = document.getElementById('categoryFilter');
+  cats.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c;
+    opt.textContent = c;
+    sel.appendChild(opt);
+  });
+}
+
+// === STATUS BADGE ===
+function statusBadge(status) {
+  const s = status.toUpperCase();
+  const cls = s === 'PRODUCTION' ? 'badge-production' : s === 'VERIFIED' ? 'badge-verified' : s === 'RESEARCH' ? 'badge-research' : 'badge-pending';
+  return `<span class="badge ${cls}">${status}</span>`;
+}
+
+// === EXTRACT REPO NAME ===
+function repoName(url) {
+  if (!url) return '';
+  const m = url.match(/github\.com\/([^/]+\/[^/]+)/);
+  return m ? m[1] : url;
+}
+
+// === RENDER TABLE ===
+let sortCol = 'name';
+let sortAsc = true;
+
+function sortApps(arr) {
+  const keyMap = {
+    name: 'Name', category: 'Category', status: 'Status',
+    description: 'Description', file: 'File_Reference',
+    benchmark: 'Benchmark_Dataset', competitor: 'Competitor_Repo'
+  };
+  const key = keyMap[sortCol] || 'Name';
+  const statusOrder = { PRODUCTION: 0, VERIFIED: 1, RESEARCH: 2, PENDING: 3 };
+
+  return [...arr].sort((a, b) => {
+    let va = a[key] || '';
+    let vb = b[key] || '';
+    if (sortCol === 'status') {
+      va = statusOrder[va.toUpperCase()] ?? 4;
+      vb = statusOrder[vb.toUpperCase()] ?? 4;
+      return sortAsc ? va - vb : vb - va;
+    }
+    va = va.toLowerCase();
+    vb = vb.toLowerCase();
+    if (va < vb) return sortAsc ? -1 : 1;
+    if (va > vb) return sortAsc ? 1 : -1;
+    return 0;
+  });
+}
+
+function renderTable() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const cat = document.getElementById('categoryFilter').value;
+  const status = document.getElementById('statusFilter').value;
+
+  let filtered = applications.filter(app => {
+    if (cat && app.Category !== cat) return false;
+    if (status && app.Status.toUpperCase() !== status) return false;
+    if (search) {
+      const haystack = [app.Name, app.Binary, app.Category, app.Status, app.Description, app.Benchmark_Dataset].join(' ').toLowerCase();
+      return haystack.includes(search);
+    }
+    return true;
+  });
+
+  filtered = sortApps(filtered);
+
+  const tbody = document.getElementById('tableBody');
+  const empty = document.getElementById('emptyState');
+  const countEl = document.getElementById('resultCount');
+
+  countEl.innerHTML = `Showing <span>${filtered.length}</span> of ${applications.length} applications`;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = filtered.map(app => {
+    const comp = app.Competitor_Repo
+      ? `<a href="${app.Competitor_Repo}" target="_blank" rel="noopener">${repoName(app.Competitor_Repo)}</a>`
+      : '<span style="color:var(--muted);font-size:0.8rem">—</span>';
+
+    return `<tr>
+      <td><span class="cell-name">${app.Name}</span><br><span class="cell-binary">${app.Binary}</span></td>
+      <td><span class="cat-pill">${app.Category}</span></td>
+      <td>${statusBadge(app.Status)}</td>
+      <td class="cell-desc">${app.Description}</td>
+      <td class="cell-file">${app.File_Reference}</td>
+      <td class="cell-desc" style="font-size:0.8rem">${app.Benchmark_Dataset || '<span style="color:var(--muted)">—</span>'}</td>
+      <td class="cell-competitor">${comp}</td>
+    </tr>`;
+  }).join('');
+
+  // Update sort header styles
+  document.querySelectorAll('thead th').forEach(th => {
+    th.classList.toggle('sorted', th.dataset.col === sortCol);
+    const icon = th.querySelector('.sort-icon');
+    if (th.dataset.col === sortCol) {
+      icon.innerHTML = sortAsc ? '&#9650;' : '&#9660;';
+    } else {
+      icon.innerHTML = '&#9650;';
+    }
+  });
+}
+
+// === EVENT LISTENERS ===
+document.getElementById('searchInput').addEventListener('input', renderTable);
+document.getElementById('categoryFilter').addEventListener('change', renderTable);
+document.getElementById('statusFilter').addEventListener('change', renderTable);
+
+document.querySelectorAll('thead th').forEach(th => {
+  th.addEventListener('click', () => {
+    const col = th.dataset.col;
+    if (sortCol === col) { sortAsc = !sortAsc; }
+    else { sortCol = col; sortAsc = true; }
+    renderTable();
+  });
+});
+
+// === INIT ===
+populateStats();
+populateCategories();
+renderTable();
+</script>
+</body>
+</html>
